@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RJP Application | Roblox Janta Party</title>
+    <style>
+      :root {
+        --bg: #05070f;
+        --panel: rgba(10, 14, 26, 0.96);
+        --gold: #ffbf3f;
+        --blue: #55a2ff;
+        --text: #eef4ff;
+        --muted: #97a8c6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: radial-gradient(circle at top, #151b2d 0%, #05070f 42%, #020409 100%);
+        color: var(--text);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at 20% 10%, rgba(85, 162, 255, 0.16), transparent 22%),
+          radial-gradient(circle at 80% 15%, rgba(255, 191, 63, 0.18), transparent 20%);
+        pointer-events: none;
+      }
+      .form-shell {
+        position: relative;
+        width: min(98vw, 980px);
+        background: rgba(8, 12, 22, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 32px;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+      }
+      .hero-panel {
+        padding: 32px;
+        background: linear-gradient(180deg, rgba(255, 191, 63, 0.14), rgba(8, 12, 22, 0.95));
+        border-bottom: 1px solid rgba(255, 191, 63, 0.18);
+      }
+      .hero-panel h1 {
+        margin: 0;
+        font-size: clamp(2.5rem, 3.6vw, 4rem);
+        letter-spacing: 0.14em;
+        color: var(--gold);
+        text-shadow: 0 0 28px rgba(255, 191, 63, 0.24);
+      }
+      .hero-panel p {
+        margin: 18px 0 0;
+        max-width: 780px;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 1rem;
+      }
+      .hero-panel small {
+        display: inline-block;
+        margin-top: 14px;
+        color: #c2d0ff;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+      .content-grid {
+        display: grid;
+        grid-template-columns: 1fr 0.9fr;
+        gap: 24px;
+        padding: 32px;
+      }
+      .info-card,
+      .form-card {
+        background: rgba(9, 13, 24, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        padding: 28px;
+      }
+      .info-card h2,
+      .form-card h2 {
+        margin-top: 0;
+        font-size: 1.7rem;
+      }
+      .info-card p,
+      .form-card label {
+        color: var(--muted);
+      }
+      .info-card li {
+        margin-bottom: 12px;
+      }
+      .form-card form {
+        display: grid;
+        gap: 16px;
+      }
+      .field-group {
+        display: grid;
+        gap: 12px;
+      }
+      .field-row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .field-row .field-group {
+        margin-bottom: 0;
+      }
+      .field-group label {
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+      .field-group input,
+      .field-group select,
+      .field-group textarea {
+        width: 100%;
+        padding: 14px 16px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(10, 14, 26, 0.94);
+        color: var(--text);
+        font-size: 1rem;
+      }
+      .field-group input:focus,
+      .field-group select:focus,
+      .field-group textarea:focus {
+        outline: none;
+        border-color: rgba(255, 191, 63, 0.7);
+        box-shadow: 0 0 18px rgba(255, 191, 63, 0.16);
+      }
+      textarea {
+        min-height: 140px;
+        resize: vertical;
+      }
+      .form-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+        align-items: center;
+      }
+      .btn-submit,
+      .btn-back {
+        padding: 16px 26px;
+        border-radius: 999px;
+        border: none;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      }
+      .btn-submit {
+        background: linear-gradient(135deg, #ffd263, #ffba21);
+        color: #07111d;
+        box-shadow: 0 18px 40px rgba(255, 191, 63, 0.24);
+      }
+      .btn-back {
+        background: rgba(255, 255, 255, 0.06);
+        color: var(--text);
+      }
+      .btn-submit:hover,
+      .btn-back:hover {
+        transform: translateY(-2px);
+      }
+      .success-message {
+        display: none;
+        margin-top: 16px;
+        padding: 18px 22px;
+        border-radius: 22px;
+        background: rgba(37, 207, 126, 0.16);
+        border: 1px solid rgba(37, 207, 126, 0.22);
+        color: #d8ffe1;
+      }
+      .success-message.visible {
+        display: block;
+      }
+      @media (max-width: 860px) {
+        .content-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .topbar,
+        .hero-panel,
+        .info-card,
+        .form-card {
+          padding: 22px;
+        }
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-shell">
+      <section class="hero-panel">
+        <small>Apply to Join RJP</small>
+        <h1>Join Roblox Janta Party</h1>
+        <p>Fill in your details and tell us about your experience. We’ll review your application and get back to you soon.</p>
+      </section>
+      <div class="content-grid">
+        <article class="info-card">
+          <h2>What we need</h2>
+          <p>Complete the form with accurate details so the RJP team can evaluate your skills and role preference.</p>
+          <ul>
+            <li><strong>First name / Last name</strong> — Your official Roblox creator name or real name.</li>
+            <li><strong>DOB</strong> — To verify applicant eligibility and team fit.</li>
+            <li><strong>Contact number</strong> — Phone or WhatsApp for fast follow-up.</li>
+            <li><strong>Email</strong> — So we can send application updates directly.</li>
+            <li><strong>Country / City</strong> — Helps us understand your time zone and region.</li>
+            <li><strong>Past experiences</strong> — Share your relevant Roblox and design history.</li>
+            <li><strong>Position</strong> — Choose your core contribution area.</li>
+          </ul>
+        </article>
+
+        <article class="form-card">
+          <h2>Application form</h2>
+          <form id="joinForm" action="https://formsubmit.co/techplayz13@gmail.com" method="POST">
+            <div class="field-row">
+              <div class="field-group">
+                <label for="firstName">First name</label>
+                <input type="text" id="firstName" name="firstName" required />
+              </div>
+              <div class="field-group">
+                <label for="lastName">Last name</label>
+                <input type="text" id="lastName" name="lastName" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="dob">DOB</label>
+                <input type="date" id="dob" name="dob" required />
+              </div>
+              <div class="field-group">
+                <label for="contact">Contact No</label>
+                <input type="tel" id="contact" name="contact" placeholder="01234 567890" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required />
+              </div>
+              <div class="field-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" name="country" placeholder="Country" required />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" placeholder="City" required />
+              </div>
+              <div class="field-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" name="age" placeholder="Auto calculated" readonly />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="position">Position</label>
+              <select id="position" name="position" required>
+                <option value="">Select your role</option>
+                <option>Developer</option>
+                <option>Designer</option>
+                <option>Thumbnail artist</option>
+                <option>Banner artist</option>
+                <option>Animator</option>
+                <option>Promotions</option>
+                <option>Community manager</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="experience">Any past experiences</label>
+              <textarea id="experience" name="experience" placeholder="Tell us about your Roblox, design, or community work..." required></textarea>
+            </div>
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_subject" value="New RJP Application" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_next" value="index.html" />
+            <div class="form-actions">
+              <button type="button" class="btn btn-back" onclick="location.href='index.html'">Back to home</button>
+              <button type="submit" class="btn-submit">Submit application</button>
+            </div>
+            <div id="successMessage" class="success-message">
+              Your application has been saved locally and sent to the owner email via FormSubmit.
+            </div>
+          </form>
+        </article>
+      </div>
+    </div>
+    
+    <script>
+      const form = document.getElementById('joinForm');
+      const successMessage = document.getElementById('successMessage');
+      const ageInput = document.getElementById('age');
+      const dobInput = document.getElementById('dob');
+      const storageKey = 'rjpApplications';
+      const formSubmitUrl = 'https://formsubmit.co/ajax/techplayz13@gmail.com';
+
+      function calculateAge(dobValue) {
+        if (!dobValue) return '';
+        const birthDate = new Date(dobValue);
+        const today = new Date();
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+        if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+          age -= 1;
+        }
+        return age >= 0 ? age : '';
+      }
+
+      function updateAgeField() {
+        ageInput.value = calculateAge(dobInput.value);
+      }
+
+      dobInput.addEventListener('input', updateAgeField);
+      dobInput.addEventListener('change', updateAgeField);
+
+      form.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        updateAgeField();
+        const firstName = form.firstName.value.trim();
+        const lastName = form.lastName.value.trim();
+        const dob = form.dob.value;
+        const contact = form.contact.value.trim();
+        const email = form.email.value.trim();
+        const country = form.country.value.trim();
+        const city = form.city.value.trim();
+        const age = form.age.value.trim();
+        const experience = form.experience.value.trim();
+        const position = form.position.value;
+        if (!firstName || !lastName || !dob || !contact || !email || !country || !city || !experience || !position) {
+          alert('Please complete all fields before submitting.');
+          return;
+        }
+        const submission = {
+          firstName,
+          lastName,
+          dob,
+          age,
+          contact,
+          email,
+          country,
+          city,
+          position,
+          experience,
+          submittedAt: new Date().toLocaleString(),
+        };
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        saved.push(submission);
+        localStorage.setItem(storageKey, JSON.stringify(saved));
+
+        const formData = new FormData(form);
+        try {
+          const response = await fetch(formSubmitUrl, {
+            method: 'POST',
+            body: formData,
+            headers: {
+              Accept: 'application/json',
+            },
+          });
+          if (!response.ok) {
+            throw new Error('Email submission failed');
+          }
+          successMessage.textContent = 'Application saved locally and email sent. Redirecting to the homepage...';
+        } catch (error) {
+          successMessage.textContent = 'Saved locally, but email could not be sent. Redirecting to the homepage...';
+        }
+
+        successMessage.classList.add('visible');
+        setTimeout(() => {
+          window.location.href = 'index.html';
+        }, 2200);
+      });
+    </script>
+  </body>
+</html>

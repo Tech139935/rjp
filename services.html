@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services | RJP</title>
+    <style>
+      :root {
+        --bg: #05070f;
+        --panel: rgba(10, 14, 26, 0.94);
+        --gold: #ffbf3f;
+        --text: #eef4ff;
+        --muted: #94a7c4;
+        --border: rgba(255, 255, 255, 0.12);
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top, #111928 0%, #05070f 35%, #020409 100%);
+      }
+      a { color: inherit; text-decoration: none; }
+      .page-shell { max-width: 1120px; margin: 0 auto; padding: 26px 20px 40px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 22px; border-radius: 24px; background: rgba(10, 14, 26, 0.88); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); margin-bottom: 28px; }
+      .brand-logo { display: flex; align-items: center; gap: 14px; }
+      .logo-mark { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 24px; background: linear-gradient(180deg, rgba(16, 18, 31, 0.98), rgba(27, 31, 47, 0.98)); border: 1px solid rgba(255, 191, 63, 0.22); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 18px 42px rgba(0,0,0,0.35); color: var(--gold); font-size: 1.15rem; font-weight: 900; letter-spacing: 0.12em; text-shadow: 0 0 20px rgba(255,191,63,0.36); }
+      .brand-logo span { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+      .brand-logo small { display: block; color: var(--muted); font-size: 0.85rem; }
+      .topnav { display: flex; flex-wrap: wrap; gap: 16px; }
+      .topnav a { color: var(--muted); font-weight: 600; transition: color 0.2s ease; }
+      .topnav a:hover { color: var(--text); }
+      .hero-panel { padding: 34px; border-radius: 34px; background: rgba(9,13,22,0.96); border: 1px solid rgba(255, 189, 63, 0.15); box-shadow: var(--shadow); margin-bottom: 28px; }
+      .hero-panel h1 { margin: 0 0 16px; font-size: clamp(2.8rem, 5vw, 4.4rem); color: var(--gold); }
+      .hero-panel p { margin: 0; color: var(--muted); line-height: 1.8; max-width: 720px; }
+      .service-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .service-card { padding: 26px; border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 18px 45px rgba(0,0,0,0.22); transition: transform 0.25s ease, border-color 0.25s ease; }
+      .service-card:hover { transform: translateY(-3px); border-color: rgba(255,191,63,0.22); }
+      .service-card h2 { margin: 0 0 12px; font-size: 1.35rem; }
+      .service-card p { margin: 0; color: var(--muted); line-height: 1.8; }
+      .section-footer { margin-top: 32px; text-align: center; }
+      .footer-link { display: inline-flex; padding: 14px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text); font-weight: 700; border: 1px solid rgba(255,255,255,0.12); transition: transform 0.2s ease; }
+      .footer-link:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+      @media (max-width: 820px) { .service-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-logo">
+          <div class="logo-mark">RJP</div>
+          <div>
+            <span>RJP</span>
+            <small>Roblox Janta Party</small>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="index.html">Home</a>
+          <a href="join.html">Join</a>
+          <a href="features.html">Features</a>
+          <a href="why.html">Why</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+      <main class="hero-panel">
+        <h1>Services</h1>
+        <p>Discover the core services RJP offers to Roblox creators, from thumbnails and logos to complete promo artwork.</p>
+      </main>
+      <section class="service-grid">
+        <article class="service-card">
+          <h2>Thumbnails</h2>
+          <p>Eye-catching thumbnails designed to improve clicks and attract players to your Roblox games.</p>
+        </article>
+        <article class="service-card">
+          <h2>Logos</h2>
+          <p>Custom logos with strong branding that make your group or game look professional and memorable.</p>
+        </article>
+        <article class="service-card">
+          <h2>Banners</h2>
+          <p>Dynamic banners for group pages, social posts, and game promotions that stand out in Roblox feeds.</p>
+        </article>
+        <article class="service-card">
+          <h2>Artwork</h2>
+          <p>Promo art, splash images, and themed visuals that bring your Roblox concepts to life.</p>
+        </article>
+      </section>
+      <div class="section-footer">
+        <a class="footer-link" href="join.html">Apply Now</a>
+      </div>
+    </div>
+  </body>
+</html>

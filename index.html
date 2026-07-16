@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RJP | Roblox Janta Party</title>
+    <style>
+:root {
+  --bg: #05070f;
+  --panel: rgba(10, 14, 26, 0.92);
+  --panel-soft: rgba(16, 24, 40, 0.88);
+  --gold: #ffbf3f;
+  --gold-dark: #b07f1c;
+  --blue: #55a2ff;
+  --text: #eef4ff;
+  --muted: #8fa4c2;
+  --border: rgba(255, 255, 255, 0.14);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: radial-gradient(circle at top, #111928 0%, #05070f 35%, #020409 100%);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+.btn {
+  border: none;
+  cursor: pointer;
+}
+
+.page-shell {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 28px 24px 48px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top center, rgba(255, 191, 63, 0.18), transparent 18%),
+    radial-gradient(circle at 20% 20%, rgba(84, 105, 255, 0.12), transparent 18%),
+    radial-gradient(circle at 80% 20%, rgba(106, 231, 255, 0.08), transparent 16%);
+  pointer-events: none;
+}
+
+.topbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 24px;
+  border-radius: 24px;
+  background: rgba(10, 14, 26, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  margin-bottom: 28px;
+  animation: slideIn 0.9s ease-out both;
+}
+
+.brand-logo span {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: #ffd86b;
+  text-shadow: 0 0 14px rgba(255, 191, 63, 0.35);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-logo-image {
+  width: 62px;
+  height: 62px;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+.brand-logo small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.86rem;
+  margin-top: 4px;
+}
+
+.logo-mark {
+  width: 66px;
+  height: 66px;
+  display: grid;
+  place-items: center;
+  margin-right: 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(16, 18, 31, 0.98), rgba(27, 31, 47, 0.98));
+  border: 1px solid rgba(255, 191, 63, 0.22);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 22px 42px rgba(0, 0, 0, 0.35);
+  color: #ffcf58;
+  font-size: 1.15rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 20px rgba(255, 191, 63, 0.36);
+}
+
+.hero-logo-badge {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(18, 22, 38, 0.96), rgba(31, 35, 53, 0.96));
+  border: 1px solid rgba(255, 191, 63, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 24px 54px rgba(0, 0, 0, 0.32);
+  color: var(--gold);
+  font-size: 1.55rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-shadow: 0 0 28px rgba(255, 191, 63, 0.35);
+}
+
+.hero-logo-badge:hover {
+  transform: translateY(-2px);
+}
+
+.hero-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.topnav a {
+  position: relative;
+  color: var(--muted);
+  font-weight: 600;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.topnav a:hover {
+  color: var(--text);
+  transform: translateY(-2px);
+}
+
+.hero-section {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 32px;
+  z-index: 1;
+}
+
+.hero-copy {
+  display: grid;
+  gap: 24px;
+  animation: fadeIn 0.9s ease-out both;
+  animation-delay: 0.15s;
+}
+
+.eyebrow {
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.hero-copy h1 {
+  margin: 0;
+  font-size: clamp(3.2rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 35px rgba(255, 191, 63, 0.45);
+}
+
+.hero-copy p {
+  margin: 0;
+  max-width: 620px;
+  font-size: 1.02rem;
+  line-height: 1.9;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  animation: fadeIn 1.05s ease-out both;
+  animation-delay: 0.25s;
+}
+
+.btn {
+  padding: 16px 28px;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffd263, #ffba21);
+  color: #07111d;
+  box-shadow: 0 20px 50px rgba(255, 191, 63, 0.24);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 24px 60px rgba(255, 191, 63, 0.32);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-highlights {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  animation: fadeIn 1.2s ease-out both;
+  animation-delay: 0.35s;
+}
+
+.highlight-card {
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.highlight-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-panel {
+  background: linear-gradient(180deg, rgba(9, 13, 22, 0.96), rgba(8, 12, 20, 0.84));
+  border: 1px solid rgba(255, 189, 63, 0.2);
+  border-radius: 34px;
+  padding: 30px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  animation: floatIn 0.9s ease-out both;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.hero-panel:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.38);
+}
+
+.hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 191, 63, 0.16), transparent 26%);
+  pointer-events: none;
+}
+
+.hero-panel-headline {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.hero-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.hero-logo-image {
+  width: 84px;
+  height: 84px;
+  border-radius: 24px;
+  object-fit: cover;
+  box-shadow: 0 20px 48px rgba(255, 191, 63, 0.18);
+}
+
+.hero-panel-headline strong {
+  font-size: 3rem;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 20px rgba(255, 191, 63, 0.2);
+}
+
+.hero-panel-headline p {
+  margin: 0;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.88rem;
+}
+
+.hero-panel-copy p {
+  margin: 0;
+  color: #d8e3ff;
+  line-height: 1.85;
+}
+
+.hero-panel-copy {
+  animation: fadeIn 0.9s ease-out both;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.badge-item {
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  color: var(--text);
+  font-weight: 700;
+  text-align: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.badge-item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.halo-card {
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.halo-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.halo-card strong {
+  display: block;
+  font-size: 1.1rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.halo-card span {
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.82rem;
+}
+
+.halo-card.accent {
+  background: rgba(255, 191, 63, 0.16);
+  border-color: rgba(255, 191, 63, 0.28);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.feature-card {
+  padding: 26px;
+  border-radius: 28px;
+  background: rgba(10, 14, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.35);
+  border-color: rgba(255, 191, 63, 0.3);
+}
+
+.feature-card.gold {
+  background: linear-gradient(180deg, rgba(255, 191, 63, 0.12), rgba(10, 14, 26, 0.88));
+}
+
+.feature-card.neon {
+  background: linear-gradient(180deg, rgba(85, 162, 255, 0.10), rgba(10, 14, 26, 0.88));
+}
+
+.feature-card h3 {
+  margin: 0 0 14px;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.feature-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.why-panel {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(8, 11, 18, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 30px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.why-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.why-panel h2 {
+  margin: 18px 0 0;
+  font-size: clamp(2rem, 2.6vw, 2.8rem);
+  color: var(--text);
+}
+
+.why-panel p {
+  margin: 22px 0 0;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 540px;
+}
+
+.why-cards {
+  display: grid;
+  gap: 16px;
+}
+
+.why-card {
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.why-card strong {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.why-card span {
+  color: var(--muted);
+  line-height: 1.75;
+}
+
+.join-panel {
+  display: grid;
+  grid-template-columns: 1.2fr auto;
+  gap: 26px;
+  align-items: center;
+  padding: 32px;
+  border-radius: 32px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.join-panel:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 24px 62px rgba(0, 0, 0, 0.22);
+}
+
+.join-panel h2 {
+  margin: 12px 0 0;
+  font-size: 2.2rem;
+  color: var(--text);
+}
+
+.join-panel p {
+  margin: 18px 0 0;
+  color: var(--muted);
+  line-height: 1.85;
+  max-width: 580px;
+}
+
+.btn-large {
+  min-width: 190px;
+}
+
+.footer-panel {
+  margin-top: 36px;
+  padding: 20px 0 8px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 980px) {
+  .hero-section,
+  .why-panel,
+  .join-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hero-highlights,
+  .hero-stats,
+  .badge-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 12px rgba(255, 191, 63, 0.30); }
+  50% { transform: scale(1.03); box-shadow: 0 0 22px rgba(255, 191, 63, 0.42); }
+}
+
+@keyframes floatIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes floatLogo {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-22px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 650px) {
+  .page-shell {
+    padding: 20px 16px 32px;
+  }
+
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-highlights,
+  .hero-stats,
+  .badge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.8rem, 12vw, 4.2rem);
+  }
+}
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="hero-bg"></div>
+      <header class="topbar">
+        <div class="brand-logo">
+          <div class="logo-mark">RJP</div>
+          <div>
+            <span>RJP</span>
+            <small>Roblox Janta Party</small>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="join.html">Join</a>
+          <a href="work.html">Work</a>
+          <a href="services.html">Services</a>
+          <a href="features.html">Features</a>
+          <a href="why.html">Why</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+
+      <main class="hero-section">
+        <div class="hero-copy">
+          <span class="eyebrow">Create Together • Earn Together • Grow Together</span>
+          <h1>RJP</h1>
+          <p>Join the elite Roblox creator community for thumbnails, banners, logos, artwork, and promo design.</p>
+
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="join.html">Join Now</a>
+            <a class="btn btn-outline" href="#features">Explore Work</a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="highlight-card">
+              <span>Creative Freedom</span>
+            </div>
+            <div class="highlight-card">
+              <span>Fair & Trusted</span>
+            </div>
+            <div class="highlight-card">
+              <span>Amazing Community</span>
+            </div>
+            <div class="highlight-card">
+              <span>Endless Opportunities</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-panel">
+          <div class="hero-logo-group">
+            <div class="hero-logo-badge">RJP</div>
+            <div class="hero-panel-headline">
+              <strong>RJP</strong>
+              <p>Roblox Janta Party</p>
+            </div>
+          </div>
+          <div class="hero-panel-copy">
+            <p>Design squads, promo artists, game builders, and social creatives team up to produce premium Roblox visuals and share rewards.</p>
+          </div>
+          <div class="badge-grid">
+            <div class="badge-item"><span>GFX</span></div>
+            <div class="badge-item"><span>Thumbnails</span></div>
+            <div class="badge-item"><span>Logos</span></div>
+            <div class="badge-item"><span>Banners</span></div>
+            <div class="badge-item"><span>Artwork</span></div>
+            <div class="badge-item"><span>Designs</span></div>
+          </div>
+          <div class="hero-stats">
+            <div class="halo-card">
+              <strong>Create</strong>
+              <span>Together</span>
+            </div>
+            <div class="halo-card accent">
+              <strong>Improve</strong>
+              <span>Together</span>
+            </div>
+            <div class="halo-card">
+              <strong>Earn</strong>
+              <span>Together</span>
+            </div>
+            <div class="halo-card accent">
+              <strong>Grow</strong>
+              <span>Together</span>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <section id="features" class="feature-grid">
+        <article class="feature-card gold">
+          <h3>Create Together</h3>
+          <p>Work with Roblox creators on thumbnails, logos, banners, and game art.</p>
+        </article>
+        <article class="feature-card neon">
+          <h3>Improve Together</h3>
+          <p>Sharpen your skills with feedback, collaboration, and shared design goals.</p>
+        </article>
+        <article class="feature-card gold">
+          <h3>Earn Together</h3>
+          <p>Share Robux rewards fairly after every successful project.</p>
+        </article>
+        <article class="feature-card neon">
+          <h3>Grow Together</h3>
+          <p>Build your portfolio, reputation, and network in a trusted creative circle.</p>
+        </article>
+      </section>
+
+      <section id="why" class="why-panel">
+        <div>
+          <p class="eyebrow">Why RJP</p>
+          <h2>Trusted, active, and driven by creators.</h2>
+          <p>RJP is designed for the Roblox community who want fast, polished design, strong teamwork, and fair reward sharing. Every member helps shape the next premium project.</p>
+        </div>
+        <div class="why-cards">
+          <div class="why-card">
+            <strong>Creative freedom</strong>
+            <span>Design what matters with full artistic support.</span>
+          </div>
+          <div class="why-card">
+            <strong>Fair reward systems</strong>
+            <span>Contributors receive the recognition and Robux they earn.</span>
+          </div>
+          <div class="why-card">
+            <strong>Community energy</strong>
+            <span>Stay inspired with active members, collabs, and trending projects.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="join" class="join-panel">
+        <div>
+          <p class="eyebrow">Ready for RJP?</p>
+          <h2>Step into the Roblox creative party.</h2>
+          <p>Join a welcoming group of creators working together on thumbnails, banners, logos, and promo art that stands out.</p>
+        </div>
+        <a href="join.html" class="btn btn-primary btn-large">Apply to Join</a>
+      </section>
+
+      <footer id="contact" class="footer-panel">
+        <p>RJP • Roblox Janta Party — Create together, earn together, grow together.</p>
+      </footer>
+    </div>
+  </body>
+</html>
