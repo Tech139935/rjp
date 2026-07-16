@@ -1,6 +1,6 @@
-# RobloxJantaParty Website
+# rjp.com Website
 
-This is a static site for the RobloxJantaParty landing pages.
+This is a static site for the rjp.com landing pages.
 
 ## Deploy with GitHub Pages
 
@@ -12,10 +12,10 @@ This is a static site for the RobloxJantaParty landing pages.
 
 ## Custom domain
 
-To use `robloxjantaparty.com` as your live URL:
+To use `rjp.com` as your live URL:
 
 1. Register the domain at a domain registrar.
-2. Keep the `CNAME` file at the repo root; it already contains `robloxjantaparty.com`.
+2. Keep the `CNAME` file at the repo root; it already contains `rjp.com`.
 3. In your DNS records, point the domain to GitHub Pages:
    - `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    - `CNAME` record for `www` to `USERNAME.github.io` (replace `USERNAME` with your GitHub username)
