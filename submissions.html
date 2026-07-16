@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RJP Submissions</title>
+    <style>
+      :root {
+        --bg: #05070f;
+        --panel: rgba(10, 14, 26, 0.96);
+        --gold: #ffbf3f;
+        --text: #eef4ff;
+        --muted: #97a8c6;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+      body {
+        font-family: "Inter", Arial, sans-serif;
+        background: radial-gradient(circle at top, #151b2d 0%, #05070f 42%, #020409 100%);
+        color: var(--text);
+        padding: 24px;
+      }
+      .page-shell {
+        max-width: 1080px;
+        margin: 0 auto;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 24px;
+      }
+      .header h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3vw, 2.8rem);
+      }
+      .header a {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.08);
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        transition: transform 0.2s ease, background 0.2s ease;
+        text-decoration: none;
+      }
+      .header a:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 255, 255, 0.14);
+      }
+      .panel {
+        background: rgba(9, 13, 24, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        padding: 28px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+      }
+      .help-text {
+        color: var(--muted);
+        margin-bottom: 16px;
+      }
+      .submissions-list {
+        display: grid;
+        gap: 18px;
+      }
+      .card {
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .card h2 {
+        margin: 0 0 10px;
+        font-size: 1.2rem;
+        color: var(--gold);
+      }
+      .card p {
+        margin: 6px 0;
+        color: var(--text);
+        line-height: 1.7;
+      }
+      .card span {
+        color: var(--muted);
+      }
+      .empty-state {
+        color: var(--muted);
+        padding: 28px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 24px;
+        border: 1px dashed rgba(255, 255, 255, 0.12);
+        text-align: center;
+      }
+      .clear-btn {
+        margin-top: 20px;
+        padding: 12px 18px;
+        border-radius: 999px;
+        border: none;
+        background: rgba(255, 191, 63, 0.18);
+        color: var(--text);
+        cursor: pointer;
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .clear-btn:hover {
+        transform: translateY(-2px);
+        background: rgba(255, 191, 63, 0.28);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <div class="header">
+        <div>
+          <h1>RJP Submissions</h1>
+          <p class="help-text">Review the application details submitted by users on the join form.</p>
+        </div>
+        <a href="join.html">Back to form</a>
+      </div>
+      <div class="panel">
+        <div id="submissions" class="submissions-list"></div>
+        <div id="emptyState" class="empty-state">No applications have been submitted yet.</div>
+        <button id="clearButton" class="clear-btn">Clear all submissions</button>
+      </div>
+    </div>
+    
+    <script>
+      const storageKey = 'rjpApplications';
+      const submissionsContainer = document.getElementById('submissions');
+      const emptyState = document.getElementById('emptyState');
+      const clearButton = document.getElementById('clearButton');
+
+      function renderSubmissions() {
+        const submissions = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        submissionsContainer.innerHTML = '';
+        if (!submissions.length) {
+          emptyState.style.display = 'block';
+          clearButton.style.display = 'none';
+          return;
+        }
+        emptyState.style.display = 'none';
+        clearButton.style.display = 'inline-flex';
+        submissions.reverse().forEach((entry, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <h2>Application #${submissions.length - index}</h2>
+            <p><strong>Name:</strong> ${entry.firstName} ${entry.lastName}</p>
+            <p><strong>Age:</strong> ${entry.age}</p>
+            <p><strong>DOB:</strong> ${entry.dob}</p>
+            <p><strong>Email:</strong> ${entry.email}</p>
+            <p><strong>Contact:</strong> ${entry.contact}</p>
+            <p><strong>Location:</strong> ${entry.city}, ${entry.country}</p>
+            <p><strong>Position:</strong> ${entry.position}</p>
+            <p><strong>Submitted:</strong> ${entry.submittedAt}</p>
+            <p><strong>Experience:</strong><br>${entry.experience.replace(/\n/g, '<br>')}</p>
+          `;
+          submissionsContainer.appendChild(card);
+        });
+      }
+
+      clearButton.addEventListener('click', () => {
+        if (!confirm('Clear all stored applications?')) return;
+        localStorage.removeItem(storageKey);
+        renderSubmissions();
+      });
+
+      renderSubmissions();
+    </script>
+  </body>
+</html>

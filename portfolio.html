@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio | RJP</title>
+    <style>
+      :root {
+        --bg: #05070f;
+        --panel: rgba(10, 14, 26, 0.94);
+        --gold: #ffbf3f;
+        --text: #eef4ff;
+        --muted: #94a7c4;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body { font-family: "Inter", Arial, sans-serif; color: var(--text); background: radial-gradient(circle at top, #111928 0%, #05070f 35%, #020409 100%); }
+      a { color: inherit; text-decoration: none; }
+      .page-shell { max-width: 1180px; margin: 0 auto; padding: 26px 20px 40px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 14px 22px; border-radius: 24px; background: rgba(10, 14, 26, 0.88); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(12px); margin-bottom: 28px; }
+      .brand-logo { display: flex; align-items: center; gap: 14px; }
+      .logo-mark { width: 66px; height: 66px; display: grid; place-items: center; border-radius: 24px; background: linear-gradient(180deg, rgba(16, 18, 31, 0.98), rgba(27, 31, 47, 0.98)); border: 1px solid rgba(255, 191, 63, 0.22); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05), 0 18px 42px rgba(0,0,0,0.35); color: var(--gold); font-size: 1.15rem; font-weight: 900; letter-spacing: 0.12em; text-shadow: 0 0 20px rgba(255,191,63,0.36); }
+      .brand-logo span { font-size: 1.2rem; font-weight: 800; color: var(--gold); }
+      .brand-logo small { display: block; color: var(--muted); font-size: 0.85rem; }
+      .topnav { display: flex; flex-wrap: wrap; gap: 16px; }
+      .topnav a { color: var(--muted); font-weight: 600; transition: color 0.2s ease; }
+      .topnav a:hover { color: var(--text); }
+      .hero-panel { padding: 34px; border-radius: 34px; background: rgba(9,13,22,0.96); border: 1px solid rgba(255, 189, 63, 0.15); box-shadow: var(--shadow); margin-bottom: 28px; }
+      .hero-panel h1 { margin: 0 0 16px; font-size: clamp(2.8rem, 5vw, 4.4rem); color: var(--gold); }
+      .hero-panel p { margin: 0; color: var(--muted); line-height: 1.8; max-width: 720px; }
+      .gallery-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+      .gallery-card { position: relative; min-height: 220px; padding: 24px; border-radius: 28px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 18px 45px rgba(0,0,0,0.22); transition: transform 0.25s ease, border-color 0.25s ease; }
+      .gallery-card:hover { transform: translateY(-3px); border-color: rgba(255,191,63,0.22); }
+      .gallery-card h2 { margin: 0 0 12px; font-size: 1.3rem; }
+      .gallery-card p { color: var(--muted); line-height: 1.8; }
+      .gallery-card::after { content: "Preview"; position: absolute; top: 18px; right: 18px; font-size: 0.8rem; text-transform: uppercase; color: rgba(255,255,255,0.6); letter-spacing: 0.18em; }
+      .section-footer { margin-top: 32px; text-align: center; }
+      .footer-link { display: inline-flex; padding: 14px 22px; border-radius: 999px; background: rgba(255,255,255,0.06); color: var(--text); font-weight: 700; border: 1px solid rgba(255,255,255,0.12); transition: transform 0.2s ease; }
+      .footer-link:hover { transform: translateY(-2px); background: rgba(255,255,255,0.1); }
+      @media (max-width: 960px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 680px) { .gallery-grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-logo">
+          <div class="logo-mark">RJP</div>
+          <div>
+            <span>RJP</span>
+            <small>Roblox Janta Party</small>
+          </div>
+        </div>
+        <nav class="topnav">
+          <a href="index.html">Home</a>
+          <a href="join.html">Join</a>
+          <a href="services.html">Services</a>
+          <a href="features.html">Features</a>
+          <a href="why.html">Why</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+      </header>
+      <main class="hero-panel">
+        <h1>Portfolio</h1>
+        <p>See examples of the kinds of Roblox creative work RJP supports: clean thumbnails, bold logos, standout banners, and polished artwork.</p>
+      </main>
+      <section class="gallery-grid">
+        <article class="gallery-card">
+          <h2>Premium Thumbnails</h2>
+          <p>Attention-grabbing visuals made to increase game clicks and social engagement.</p>
+        </article>
+        <article class="gallery-card">
+          <h2>Branded Logos</h2>
+          <p>High-impact logos for groups, games, and event promotions on Roblox.</p>
+        </article>
+        <article class="gallery-card">
+          <h2>Promo Banners</h2>
+          <p>Banner assets crafted to support drops, launches, and community campaigns.</p>
+        </article>
+        <article class="gallery-card">
+          <h2>Art Concepts</h2>
+          <p>Styled visual direction for characters, environments, and promotional scenes.</p>
+        </article>
+        <article class="gallery-card">
+          <h2>Social Kits</h2>
+          <p>Ready-to-share artwork for Discord, Roblox group pages, and posts.</p>
+        </article>
+        <article class="gallery-card">
+          <h2>Team Work</h2>
+          <p>Collaborative projects with designers, builders, and promoters working as a unit.</p>
+        </article>
+      </section>
+      <div class="section-footer">
+        <a class="footer-link" href="join.html">Apply to Join</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">RJP Roblox Janta Party logo</title>
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffde6a" />
+      <stop offset="100%" stop-color="#e8b52c" />
+    </linearGradient>
+    <linearGradient id="crownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0a0" />
+      <stop offset="100%" stop-color="#ffb632" />
+    </linearGradient>
+    <linearGradient id="letterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff" />
+      <stop offset="100%" stop-color="#ffd966" />
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="40" fill="#080c18" />
+  <path d="M120 30 L64 62 L64 149 C64 176 86 196 120 205 C154 196 176 176 176 149 L176 62 Z" fill="url(#shieldGrad)" stroke="#f0da7a" stroke-width="6" />
+  <path d="M70 65 L88 40 L108 80 L128 40 L148 80 L168 40 L186 65 L172 75 L162 62 L152 76 L138 58 L118 98 L98 58 L84 78 L74 64 Z" fill="url(#crownGrad)" stroke="#fff0b0" stroke-width="2" />
+  <path d="M108 100 H132 C138 100 142 104 142 110 V150 C142 150 128 154 124 154 C120 154 108 150 108 150 Z" fill="url(#letterGrad)" />
+  <path d="M70 102 H92 C98 102 102 106 102 112 V150 H88 V118 H82 V150 H70 Z" fill="url(#letterGrad)" />
+  <path d="M154 102 H172 C178 102 182 106 182 112 V150 H168 V118 H162 V150 H154 Z" fill="url(#letterGrad)" />
+  <text x="120" y="170" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800" fill="#111" opacity="0.75">RJP</text>
+</svg>
